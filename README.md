@@ -5,7 +5,7 @@ AutoBiss E2 is an Enigma2 plugin for **Dreambox / Gemini (DreamOS)**, **OpenATV*
 the control word, writes it to the softcam and keeps a live list of satellite
 feeds with one-click **Search** and **Zap**.
 
-![version](https://img.shields.io/badge/version-3.7.8-blue)
+![version](https://img.shields.io/badge/version-3.7.9-blue)
 ![python](https://img.shields.io/badge/python-2.7%20%7C%203.x-green)
 
 ## Features
@@ -19,6 +19,23 @@ feeds with one-click **Search** and **Zap**.
   **Search** (native service scan on the tuner that receives the feed) and **Zap** buttons.
 - Works on Python 2.7 (DreamOS, OpenPLi 7) and Python 3 (OpenATV 7+).
 - Signed, verified updates (HMAC-SHA256 manifest).
+
+## What's new in 3.7.9
+
+- **Writes to the key file OSCam actually reads**: on images where the emulator
+  reader uses `device = emulator`, OSCam-emu loads the lowercase
+  `softcam.key`, while older builds wrote to `SoftCam.Key`. The plugin now
+  takes the exact path from OSCam's `Reading key file:` log line, with a
+  lowercase-first fallback.
+- **Current OSCam 2.26 ECM log format** is understood when deriving the key
+  identifier, so feeds like `EBU 1 ENC` (SID 0001, ECM 1FFF) no longer end in
+  `no unambiguous OSCam identifier` / `writing SoftCam.Key failed`.
+- **No more global key pollution**: a CW loaded through the generic
+  `SID+1FFF` fallback (for example `00011FFF`, shared by every EBU feed with
+  SID 1) is no longer reported to the VPS as that service's key.
+- Verified on `EBU 1 ENC`: the plugin wrote `F 432100EB ...` to
+  `/etc/tuxbox/config/softcam.key`, reloaded the emulator reader and reported
+  success; playback confirmed at 1920x1080.
 
 ## What's new in 3.7.8
 
@@ -108,8 +125,8 @@ come back.
 
 ## Manual installation
 
-- Debian/apt based images: `dpkg -i enigma2-plugin-extensions-autobiss_3.7.8_all.deb`
-- opkg based images: `opkg install enigma2-plugin-extensions-autobiss_3.7.8_all.ipk`
+- Debian/apt based images: `dpkg -i enigma2-plugin-extensions-autobiss_3.7.9_all.deb`
+- opkg based images: `opkg install enigma2-plugin-extensions-autobiss_3.7.9_all.ipk`
 
 Then restart Enigma2 and open **Extensions → AutoBiss E2**.
 
