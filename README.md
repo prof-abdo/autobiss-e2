@@ -5,7 +5,7 @@ AutoBiss E2 is an Enigma2 plugin for **Dreambox / Gemini (DreamOS)**, **OpenATV*
 the control word, writes it to the softcam and keeps a live list of satellite
 feeds with one-click **Search** and **Zap**.
 
-![version](https://img.shields.io/badge/version-3.7.9-blue)
+![version](https://img.shields.io/badge/version-3.7.10-blue)
 ![python](https://img.shields.io/badge/python-2.7%20%7C%203.x-green)
 
 ## Features
@@ -19,6 +19,16 @@ feeds with one-click **Search** and **Zap**.
   **Search** (native service scan on the tuner that receives the feed) and **Zap** buttons.
 - Works on Python 2.7 (DreamOS, OpenPLi 7) and Python 3 (OpenATV 7+).
 - Signed, verified updates (HMAC-SHA256 manifest).
+
+## What's new in 3.7.10
+
+- **No more repeated “Searching for key”/recording loop** on a channel that
+  is already decoding. After AutoBiss applies a key successfully, it remembers
+  the service; while the picture reports a real resolution (e.g. 1920x1080)
+  it skips further samples instead of recording every minute.
+- This also removes the recurring “writing SoftCam.Key failed” popup caused by
+  re-processing a channel whose `/tmp/ecm.info` was older than the 8-second
+  freshness window.
 
 ## What's new in 3.7.9
 
@@ -125,8 +135,8 @@ come back.
 
 ## Manual installation
 
-- Debian/apt based images: `dpkg -i enigma2-plugin-extensions-autobiss_3.7.9_all.deb`
-- opkg based images: `opkg install enigma2-plugin-extensions-autobiss_3.7.9_all.ipk`
+- Debian/apt based images: `dpkg -i enigma2-plugin-extensions-autobiss_3.7.10_all.deb`
+- opkg based images: `opkg install enigma2-plugin-extensions-autobiss_3.7.10_all.ipk`
 
 Then restart Enigma2 and open **Extensions → AutoBiss E2**.
 

@@ -4,8 +4,8 @@
     "biss_engine.py": "f7bf076f67bee17ffb301f86239a8f707a74be35e498becd84483b4031d63dc5",
     "device.py": "ee7352b8d34aa8f9d41a6132ccefa3244e01599c067b37ca3960d6984d06f20c",
     "key_analyzer.py": "03453783f07cde2f74f0b70f2089dc7d03914f04074f8e51697c3a31cfd122dd",
-    "plugin.py": "c64a208defc6c0b4246036438b17439a03dfe091d85d292880f9473e3819b8c8",
-    "updater.py": "6196b3ab71a29d832ec192f76da6b8599f64c424477e3f46eed443021278b5ee"
+    "plugin.py": "2dfee03ff6971f4e01092c144bab5dbdf3ec86ebdb66eba09d25f11679ef3191",
+    "updater.py": "bc19be1e22bab11e900b465d59adf1669484367057a979d7562a6db7d3e6b327"
   },
-  "version": "3.7.9"
+  "version": "3.7.10"
 }
